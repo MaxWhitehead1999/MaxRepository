@@ -173,7 +173,9 @@ h1 {
 
 /** Navigation Menu Ribbon Styles**/
 .menuRibbon {
-    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
     height: 50px;
     background-color: #333;
     top: 0;
@@ -190,18 +192,26 @@ h1 {
     flex: 1;
 }
 
+.menuRibbon li:has(a[hidden]) {
+    display: none !important;
+}
+
 .menuRibbon a {
+    flex: 1;
+    text-align: center;
     display: block;
     color: white;
     font-size: 18px;
     text-decoration: none;
     padding: 15px 20px;
-    text-align: center;
+    
 }
 
 .menuRibbon a[hidden] {
     display: none !important;
 }
+
+
 
 /** Add New Book Page Styles **/
 
@@ -395,5 +405,7 @@ input{
     padding: 8px 15px;
     cursor: pointer;
 }
+
+
 
 
