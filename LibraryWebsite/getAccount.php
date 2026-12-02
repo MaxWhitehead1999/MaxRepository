@@ -16,7 +16,7 @@ echo json_encode([
     "last_name" => $_SESSION["last_name"],
     "email" => $_SESSION["email"],
     "address" => $_SESSION["address"],
-    "phone" => $_SESSION["phone"]
+    "phone" => $_SESSION["phone_number"],
     "role" => $_SESSION["role"] ?? "user"
 ]);
 
