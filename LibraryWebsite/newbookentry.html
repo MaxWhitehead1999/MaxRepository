@@ -22,64 +22,53 @@
         </ul>
     </nav>
 
-
-    <div class="inputContainer">
-        <h1>Add New Book</h1>
-
-        <p>Basic Info</p>
-
-        
-        <input type="text" class="defaultInput"
-            name="title" placeholder="Title" required><br><br>
-
-        <input type="text" class="defaultInput"
-            name="subtitle" placeholder="Subtitle"><br><br>
-
-        <input type="text" class="defaultInput"
-            name="author" placeholder="Author" required><br><br>
-
-        <input type="text" class="defaultInput"
-            name="edition" placeholder="Edition"><br><br>
-
-        <input type="text" class="defaultInput"
-            name="publisher" placeholder="Publisher"><br><br>
-
-        <input type="text" class="defaultInput"
-            name="publication_date"
-            placeholder="Publication Date"><br><br>
-
-        <p>Classification Info</p>
-
-        <input type="text" class="defaultInput"
-            name="isbn" placeholder="ISBN" required><br><br>
-
-        <input type="text" class="defaultInput"
-            name="format" placeholder="Format"><br><br>
-
-        <input type="text" class="defaultInput"
-            name="dewey_decimal_number"
-            placeholder="Dewey Decimal"><br><br>
-
-        <input type="text" class="defaultInput"
-            name="genre" placeholder="Genre"><br><br>
-
-        <input type="text" class="defaultInput"
-            name="audience" placeholder="Audience"><br><br>
-
-        <input type="number" class="defaultInput"
-            name="page_number"
-            placeholder="# of Pages" min="1"><br><br>
+    <form action="addBook.php" method="POST">
 
 
-    </div>
+        <div class="inputContainer">
+            <h1>Add New Book</h1>
 
-    <div class="logininfo">
-        <button type="submit" class="save">Save</button>
+            <p>Basic Info</p>
 
-        <button type="button" class="cancel" onclick="window.location.href='search.html'">
-            Cancel
-        </button>
-    </div>
+
+            <input type="text" class="defaultInput" name="title" placeholder="Title" required><br><br>
+
+            <input type="text" class="defaultInput" name="subtitle" placeholder="Subtitle"><br><br>
+
+            <input type="text" class="defaultInput" name="author" placeholder="Author" required><br><br>
+
+            <input type="text" class="defaultInput" name="edition" placeholder="Edition"><br><br>
+
+            <input type="text" class="defaultInput" name="publisher" placeholder="Publisher"><br><br>
+
+            <input type="text" class="defaultInput" name="publication_date" placeholder="Publication Date"><br><br>
+
+            <p>Classification Info</p>
+
+            <input type="text" class="defaultInput" name="isbn" placeholder="ISBN" required><br><br>
+
+            <input type="text" class="defaultInput" name="format" placeholder="Format"><br><br>
+
+            <input type="text" class="defaultInput" name="dewey_decimal_number" placeholder="Dewey Decimal"><br><br>
+
+            <input type="text" class="defaultInput" name="genre" placeholder="Genre"><br><br>
+
+            <input type="text" class="defaultInput" name="audience" placeholder="Audience"><br><br>
+
+            <input type="number" class="defaultInput" name="page_number" placeholder="# of Pages" min="1"><br><br>
+
+
+        </div>
+
+        <div class="logininfo">
+            <button type="submit" class="save">Save</button>
+
+            <button type="button" class="cancel" onclick="window.location.href='search.html'">
+                Cancel
+            </button>
+        </div>
+
+    </form>
 
     <script src="script.js"></script>
 </body>
