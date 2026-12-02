@@ -1,5 +1,5 @@
 <?php
-
+// allows the administrator to return any book for any individual user and calculates the late fees for those books.
 session_start();
 require "database.php";
 
@@ -38,11 +38,13 @@ if (trim($contentType) !== "application/json") {
 // Retrieve the checkout record ID
 $data = json_decode(file_get_contents("php://input"), true);
 
+// Validate the checkout ID
 $checkoutID = filter_var(
     $data["checkout_id"] ?? null,
     FILTER_VALIDATE_INT
 );
 
+// Check if the checkout ID is valid and thus exists
 if (!$checkoutID || $checkoutID < 1) {
     sendResponse(400, false, "Invalid checkout ID.");
 }

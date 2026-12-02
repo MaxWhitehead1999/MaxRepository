@@ -1,11 +1,13 @@
 <?php
-
+// this php files purpose is to reserve any book for any individual user and checks if the user has any overdue
+// books or unpaid late fees before allowing them to reserve a book.
 session_start();
 require "database.php";
 require_once "updateLateFees.php";
 
 header("Content-Type: application/json");
 
+// Function to send a JSON response and exit
 function sendResponse($status, $success, $message) {
     http_response_code($status);
 
@@ -42,17 +44,20 @@ if ($origin !== "") {
 // Get the selected book ID
 $data = json_decode(file_get_contents("php://input"), true);
 
+// Validate the book ID
 $bookID = filter_var(
     $data["book_id"] ?? null,
     FILTER_VALIDATE_INT
 );
 
+// Check if the book ID is valid and thus exists
 if (!$bookID || $bookID < 1) {
     sendResponse(400, false, "Invalid book ID.");
 }
 
 $userID = (int) $_SESSION["user_id"];
 
+// updates overdue fees for logged in user before checking if they have any overdue books or unpaid late fees.
 updateLateFees($conn, $userID);
 
 // Start a database transaction
@@ -60,7 +65,6 @@ $conn->begin_transaction();
 
 try {
 
-    
 
     // Lock the book row while checking availability
     $stmt = $conn->prepare(

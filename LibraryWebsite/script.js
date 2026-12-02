@@ -226,6 +226,36 @@ function getAccount() {
         .catch(error => console.error(error));
 }
 
+// Sets up the navigation links based on the user's role (admin or librarian) 
+// by fetching account information from the server and updating the visibility of the corresponding links in the navigation menu.
+async function setupRoleNavigation() {
+    try {
+        const response = await fetch("getAccount.php");
+
+        if (!response.ok) {
+            return;
+        }
+
+        const account = await response.json();
+
+        const adminLink = document.getElementById("adminLink");
+        const librarianLink = document.getElementById("librarianLink");
+
+        if (adminLink) {
+            adminLink.hidden = account.role !== "admin";
+        }
+
+        if (librarianLink) {
+            librarianLink.hidden = account.role !== "librarian";
+        }
+
+    } catch (error) {
+        console.error("Unable to retrieve account role:", error);
+    }
+}
+
+
+
 
 /* Retrieves books from MySQL database which displays, sorts and filters them
  * on the search.html web page. It also grants the users the ability to click on a
@@ -802,4 +832,5 @@ document.addEventListener('DOMContentLoaded', () => {
     getUserCheckouts();
     getOverdueBooks();
     getAdminCheckouts();
+    setupRoleNavigation();
 });

@@ -35,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["email"] = $account["email"];
         $_SESSION["address"] = $account["address"];
         $_SESSION["phone"] = $account["phone"];
+        $_SESSION["role"] = $account["role"];
         
 
         // Redirect to the main page

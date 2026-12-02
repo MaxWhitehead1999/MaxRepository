@@ -25,19 +25,35 @@ test Firstname: Maxwell
 
 test Lastname: Whitehead
 
-test Password: P@ss1564
-
 test Address: 27AppleSt
-
-test Email: Max@well.com
 
 test phonenumber: 1234567890
 
 test BADpassword: Pass1
+1  9  10
+------------------------------------------------
 
-ALT email: Bailey@icloud.com
+Admin account:
+
+test Email: Max@well.com
+
+test Password: P@ss1564
+
+
+Librarian account:
+
+email: Bailey@icloud.com
 
 ALT pass: Bailey$321
+
+User account:
+
+email: Koko@gmail.ca
+
+pass: Itpoo$89
+
+
+------------------------------------------------
 
 render: https://library-website-s266.onrender.com
 

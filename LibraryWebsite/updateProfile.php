@@ -1,5 +1,6 @@
 <?php
 
+// This files purpose is to allow a user to update their profile information such as first name, last name, and address.
 session_start();
 require "database.php";
 

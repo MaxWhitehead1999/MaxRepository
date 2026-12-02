@@ -1,5 +1,5 @@
 <?php
-
+// this files purpose is to retrieve the current logged in users account info and return it as a JSON request.
 session_start();
 
 header("Content-Type: application/json");
@@ -17,6 +17,7 @@ echo json_encode([
     "email" => $_SESSION["email"],
     "address" => $_SESSION["address"],
     "phone" => $_SESSION["phone"]
+    "role" => $_SESSION["role"] ?? "user"
 ]);
 
 

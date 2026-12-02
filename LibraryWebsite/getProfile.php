@@ -1,4 +1,5 @@
 <?php
+//gets the profie information fot he current logged in user and returns it as a JSON requeest this is used to update edit account information.
 session_start();
 require "database.php";
 
@@ -12,6 +13,7 @@ if (!isset($_SESSION["user_id"])) {
 
 $userID = (int) $_SESSION["user_id"];
 
+// Prepare and execute the SQL statement to retrieve user profile information
 $stmt = $conn->prepare(
     "SELECT id, first_name, last_name, address, email
      FROM accounts

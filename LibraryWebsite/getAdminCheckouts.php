@@ -1,5 +1,7 @@
 <?php
 
+// this files purpose it to retrieve all checkouts for all users and calculate the late fees for those that are checked out for the administrator to view.
+// This file will be restricted to other user types like librarians and admin for later user but for now it is accessible to the main user of the website.
 session_start();
 
 // Restrict this endpoint to local testing for now
