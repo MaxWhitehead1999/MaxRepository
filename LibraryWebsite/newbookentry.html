@@ -17,7 +17,7 @@
             <li><a href="search.html">SearchBook</a></li>
             <li><a href="profile.html">Profile</a></li>
             <li><a href="admin.html" id="adminLink" hidden>Admin</a></li>
-            <li><a href="newbookentry.html" id="librarianLink" hidden>New Book Entry</a></li>
+            <li><a href="newbookentry.html" id="librarianLink" hidden>NewBook </a></li>
             <li><a href="login.html">Logout</a></li>
         </ul>
     </nav>
@@ -28,41 +28,55 @@
 
         <p>Basic Info</p>
 
-        <input type="text" class="defaultInput" placeholder="Title"><br><br>
+        
+        <input type="text" class="defaultInput"
+            name="title" placeholder="Title" required><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Subtitle"><br><br>
+        <input type="text" class="defaultInput"
+            name="subtitle" placeholder="Subtitle"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Edition"><br><br>
+        <input type="text" class="defaultInput"
+            name="author" placeholder="Author" required><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Publishing Company"><br><br>
+        <input type="text" class="defaultInput"
+            name="edition" placeholder="Edition"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Publication Date"><br><br>
+        <input type="text" class="defaultInput"
+            name="publisher" placeholder="Publisher"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Phone Number"><br><br>
+        <input type="text" class="defaultInput"
+            name="publication_date"
+            placeholder="Publication Date"><br><br>
 
         <p>Classification Info</p>
 
-        <input type="text" class="defaultInput" placeholder="ISBN"><br><br>
+        <input type="text" class="defaultInput"
+            name="isbn" placeholder="ISBN" required><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Dewey Decimal"><br><br>
+        <input type="text" class="defaultInput"
+            name="format" placeholder="Format"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Genre"><br><br>
+        <input type="text" class="defaultInput"
+            name="dewey_decimal_number"
+            placeholder="Dewey Decimal"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Audience"><br><br>
+        <input type="text" class="defaultInput"
+            name="genre" placeholder="Genre"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="# of Pages"><br><br>
+        <input type="text" class="defaultInput"
+            name="audience" placeholder="Audience"><br><br>
 
-        <p>Availability Info</p>
+        <input type="number" class="defaultInput"
+            name="page_number"
+            placeholder="# of Pages" min="1"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Available Copies"><br><br>
 
-        <input type="text" class="defaultInput" placeholder="Due Date"><br><br>
+    </div>
 
-        <div class="btnContainer">
-            <button class="save">Save</button>
+    <div class="logininfo">
+        <button class="save">Save</button>
 
-            <button class="cancel">Cancel</button>
-        </div>
+        <button class="cancel">Cancel</button>
     </div>
 
     <script src="script.js"></script>
