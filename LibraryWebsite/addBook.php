@@ -84,8 +84,9 @@ try {
 
     $stmt->close();
 
-    header("Location: search.html");
+    header("Location: search.html", true, 303);
     exit;
+
 
 } catch (mysqli_sql_exception $e) {
 
