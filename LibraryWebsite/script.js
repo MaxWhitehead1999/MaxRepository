@@ -238,6 +238,10 @@ async function setupRoleNavigation() {
 
         const account = await response.json();
 
+            document.querySelectorAll(".librarianOnly").forEach(button => {
+            button.hidden = account.role !== "librarian";
+        });
+
         const adminLink = document.getElementById("adminLink");
         const librarianLink = document.getElementById("librarianLink");
 
