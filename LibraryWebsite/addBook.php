@@ -87,7 +87,6 @@ try {
     header("Location: search.html", true, 303);
     exit;
 
-
 } catch (mysqli_sql_exception $e) {
 
     if ($e->getCode() === 1062) {

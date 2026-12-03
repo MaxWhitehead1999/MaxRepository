@@ -55,6 +55,31 @@ pass: Itpoo$89
 
 
 ------------------------------------------------
+Title: The Hobbit
+
+Subtitle: There and Back Again
+
+Author: J.R.R. Tolkien
+
+Edition: First Edition
+
+publisher: George Allen & Unwin
+
+Publication date: 1937
+
+ISBN: 9780547928227
+
+Format: Paperback
+
+Dewey 823.912
+
+Genre: Fantasy
+
+Audience: General
+
+Pages: 300
+
+------------------------------------------------
 
 render: https://library-website-s266.onrender.com
 
