@@ -1,9 +1,9 @@
 <?php
 // adds Books to book database table, only accessible to librarians
-require_once "requireRole.php";
+require_once __DIR__ . "/requireRole.php";
 requireRole("librarian");
 
-require "database.php";
+require __DIR__ . "/database.php";
 
 // Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
