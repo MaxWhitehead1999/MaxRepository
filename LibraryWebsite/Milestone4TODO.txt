@@ -55,19 +55,19 @@ Remaining Requirements:
 
 Basically in summary:
 
--> create Librarian and admin roles to go along-side user accounts
-   -> move admin.html to the admin role only
--> add in addbook/editbook/deletebook feature for librarian role only
+✓ create Librarian and admin roles to go along-side user accounts
+   ✓ move admin.html to the admin role only
+⟳ add in addbook/editbook/deletebook feature for librarian role only
 -> finish Security and Accessibility Testing
--> wright report on CapstoneProject
--> record video disgussing final updates (save for last)
+-> write report on CapstoneProject
+-> record video discussing final updates (save for last)
 
 *****************************************************************
 OPTIONAL:
 
 >add delete account page/function for admin role
->lock out user for 30 minutes upon too many attempts
 >allow user to change profile picture in profile menu
 >add timer to dates for checkout/overdue system
+>lock out user for 30 minutes upon too many attempts
 >allow user to change their password by sending them an email
 

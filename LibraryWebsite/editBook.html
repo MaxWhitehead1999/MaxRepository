@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Edit Book</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <nav class="menuRibbon">
+        <ul>
+            <li><a href="main.html">Home</a></li>
+            <li><a href="search.html">SearchBook</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="admin.html" id="adminLink" hidden>Admin</a></li>
+            <li><a href="newbookentry.html" id="librarianLink" hidden>NewBook </a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+  <div class="inputContainer">
+    <h1>Edit Book</h1>
+
+    <form id="editBookForm">
+
+        <input type="text" class="defaultInput" name="title" placeholder="Title" required><br><br>
+
+        <input type="text" class="defaultInput" name="isbn" placeholder="ISBN" required><br><br>
+
+        <input type="text" class="defaultInput" name="subtitle" placeholder="Subtitle"><br><br>
+
+        <input type="text" class="defaultInput" name="author" placeholder="Author" required><br><br>
+
+        <input type="text" class="defaultInput" name="edition" placeholder="Edition"><br><br>
+
+        <input type="text" class="defaultInput" name="publisher" placeholder="Publisher"><br><br>
+
+        <input type="text" class="defaultInput" name="publication_date" placeholder="Publication Date"><br><br>
+
+        <input type="text" class="defaultInput" name="format" placeholder="Format"><br><br>
+
+        <input type="text" class="defaultInput" name="dewey_decimal_number" placeholder="Dewey Decimal"><br><br>
+
+        <input type="text" class="defaultInput" name="genre" placeholder="Genre"><br><br>
+
+        <input type="text" class="defaultInput" name="audience" placeholder="Audience"><br><br>
+
+        <input type="number" class="defaultInput" name="page_number" placeholder="# of Pages" min="1"><br><br>
+
+
+      <div class="btnSignupContainer">
+        <button type="submit">Save Changes</button>
+      </div>
+
+    </form>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+
+
+

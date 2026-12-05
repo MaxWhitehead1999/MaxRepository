@@ -1,5 +1,6 @@
 <?php
-// grants permission to access certain pages based on user role, if the user is not logged in or does not have the required role, it will return an error message and exit the script.
+// grants permission to access certain pages based on user role, if the user is not logged in or does not have the required role,
+// it will return an error message and exit the script.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

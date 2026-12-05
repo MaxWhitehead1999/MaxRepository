@@ -511,6 +511,8 @@ async function checkoutAllBooks() {
     }
 }
 
+/******** Libriarian Roles *********/
+
 // Deletes a book from the database using the books ID, Librarians can use this function to delete books. confirm button is used to prevent accidental deletion of books from the database.
 async function deleteBook() {
 
@@ -559,6 +561,160 @@ async function deleteBook() {
         alert("Unable to delete book.");
     }
 }
+
+// Lets user to move into the editbook.html page upon button press, returns an alert if the book Id is invalid.
+function goToEditBook() {
+
+    const params = new URLSearchParams(window.location.search);
+    const bookID = Number(params.get("id"));
+
+    if (!Number.isSafeInteger(bookID) || bookID <= 0) {
+        alert("Invalid book ID.");
+        return;
+    }
+
+    window.location.href = "editbook.html?id=" + bookID;
+}
+
+// Loads the book information into the editbook.html page so that the books details can be updated. redirects if id is invalid.
+async function loadEditBook() {
+
+    const form = document.getElementById("editBookForm");
+
+    if (!form) {
+        return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const bookID = Number(params.get("id"));
+
+    if (!Number.isSafeInteger(bookID) || bookID <= 0) {
+        alert("Invalid book ID.");
+        window.location.href = "search.html";
+        return;
+    }
+
+    try {
+
+        // Verify account role
+        const accountResponse = await fetch("getAccount.php");
+
+        if (!accountResponse.ok) {
+            window.location.href = "main.html";
+            return;
+        }
+
+        const account = await accountResponse.json();
+
+        if (account.role !== "librarian") {
+            alert("Access denied.");
+            window.location.href = "main.html";
+            return;
+        }
+
+        // Retrieve books
+        const response = await fetch("getBooks.php");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve books.");
+        }
+
+        const books = await response.json();
+
+        // Find the selected book
+        const book = books.find(
+            item => Number(item.id) === bookID
+        );
+
+        if (!book) {
+            alert("Book not found.");
+            window.location.href = "search.html";
+            return;
+        }
+
+        // Populate the input fields
+        form.elements["title"].value = book.title ?? "";
+        form.elements["isbn"].value = book.isbn ?? "";
+        form.elements["subtitle"].value = book.subtitle ?? "";
+        form.elements["author"].value = book.author ?? "";
+        form.elements["edition"].value = book.edition ?? "";
+        form.elements["publisher"].value = book.publisher ?? "";
+        form.elements["publication_date"].value =
+            book.publication_date ?? "";
+
+        form.elements["format"].value = book.format ?? "";
+
+        form.elements["dewey_decimal_number"].value =
+            book.dewey_decimal_number ?? "";
+
+        form.elements["genre"].value = book.genre ?? "";
+        form.elements["audience"].value = book.audience ?? "";
+        form.elements["page_number"].value =
+            book.page_number ?? "";
+
+        // Connect form to save function
+        form.addEventListener("submit", saveBookChanges);
+
+    } catch (error) {
+
+        console.error("Error loading book:", error);
+        alert("Unable to load book information.");
+    }
+}
+
+//Saves changes upon button press to database using updateBook.php.
+async function saveBookChanges(event) {
+
+    event.preventDefault();
+
+    const form = document.getElementById("editBookForm");
+
+    const params = new URLSearchParams(window.location.search);
+    const bookID = Number(params.get("id"));
+
+    if (!Number.isSafeInteger(bookID) || bookID <= 0) {
+        alert("Invalid book ID.");
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    formData.append("book_id", bookID);
+
+    try {
+
+        const response = await fetch("editBook.php", {
+            method: "POST",
+            body: formData
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            alert("You do not have permission to edit books.");
+            return;
+        }
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            alert("Book successfully updated.");
+
+            window.location.href =
+                "bookresult.html?id=" + bookID;
+
+        } else {
+
+            alert(result.message);
+        }
+
+    } catch (error) {
+
+        console.error("Error updating book:", error);
+        alert("Unable to update book.");
+    }
+}
+
+
 
 // Displays the list of books in the checkout list on addToCheckout.html
 async function displayCheckoutList() {
@@ -879,6 +1035,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (editProfileForm) {
         getProfile();
         editProfileForm.addEventListener("submit", updateProfile);
+    }
+
+    // Only run on editBook.html, loads book info.
+    if (document.getElementById("editBookForm")) {
+    loadEditBook();
     }
 
     //functions for checkouts, overdue books, and general liibrary checkouts for the admin page
