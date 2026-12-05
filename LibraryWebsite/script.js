@@ -562,7 +562,7 @@ async function deleteBook() {
     }
 }
 
-// Lets user to move into the editbook.html page upon button press, returns an alert if the book Id is invalid.
+// Lets user to move into the editBook.html page upon button press, returns an alert if the book Id is invalid.
 function goToEditBook() {
 
     const params = new URLSearchParams(window.location.search);
@@ -573,10 +573,10 @@ function goToEditBook() {
         return;
     }
 
-    window.location.href = "editbook.html?id=" + bookID;
+    window.location.href = "editBook.html?id=" + bookID;
 }
 
-// Loads the book information into the editbook.html page so that the books details can be updated. redirects if id is invalid.
+// Loads the book information into the editBook.html page so that the books details can be updated. redirects if id is invalid.
 async function loadEditBook() {
 
     const form = document.getElementById("editBookForm");
