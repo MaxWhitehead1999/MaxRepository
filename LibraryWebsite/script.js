@@ -511,6 +511,55 @@ async function checkoutAllBooks() {
     }
 }
 
+// Deletes a book from the database using the books ID, Librarians can use this function to delete books. confirm button is used to prevent accidental deletion of books from the database.
+async function deleteBook() {
+
+    const params = new URLSearchParams(window.location.search);
+    const bookID = Number(params.get("id"));
+
+    if (!Number.isSafeInteger(bookID) || bookID <= 0) {
+        alert("Invalid book ID.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this book? " +
+        "All associated checkout records will also be removed."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("deleteBook.php", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                book_id: bookID
+            })
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        if (response.ok && result.success) {
+            window.location.href = "search.html";
+        }
+
+    } catch (error) {
+
+        console.error("Error deleting book:", error);
+        alert("Unable to delete book.");
+    }
+}
+
 // Displays the list of books in the checkout list on addToCheckout.html
 async function displayCheckoutList() {
 
