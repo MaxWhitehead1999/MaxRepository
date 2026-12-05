@@ -226,6 +226,10 @@ function getAccount() {
         .catch(error => console.error(error));
 }
 
+
+
+
+
 // Sets up the navigation links based on the user's role (admin or librarian) 
 // by fetching account information from the server and updating the visibility of the corresponding links in the navigation menu.
 async function setupRoleNavigation() {
@@ -997,6 +1001,253 @@ async function returnBook(checkoutID) {
     }
 }
 
+async function setupManageAccounts() {
+
+    const container = document.getElementById(
+        "manageAccountsContainer"
+    );
+
+    if (!container) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("getAccount.php");
+
+        if (!response.ok) {
+
+            window.location.href = "login.html";
+            return;
+        }
+
+        const account = await response.json();
+
+        if (account.role !== "admin") {
+
+            alert("Access denied. Administrators only.");
+
+            window.location.href = "main.html";
+            return;
+        }
+
+        container.hidden = false;
+
+        // Retrieve all non-admin accounts
+        await loadAdminAccounts();
+
+    } catch (error) {
+
+        console.error("Error verifying account role:", error);
+
+        window.location.href = "login.html";
+    }
+}
+
+
+
+/**********Account Management Via Admin ************/
+
+// function retrieves account info for the manageAccounts.html page and displays them in the adminAccounts container.
+async function loadAdminAccounts() {
+
+    const table = document.getElementById("adminAccounts");
+
+    if (!table) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("getAdminAccounts.php");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve accounts.");
+        }
+
+        const accounts = await response.json();
+
+        table.innerHTML = "";
+
+        accounts.forEach(account => {
+
+            const row = document.createElement("tr");
+
+            // Card number
+            const cardCell = document.createElement("td");
+            cardCell.textContent = account.id;
+
+            // Account name
+            const nameCell = document.createElement("td");
+
+            nameCell.textContent =
+                account.first_name + " " + account.last_name;
+
+
+            // Email address
+            const emailCell = document.createElement("td");
+            emailCell.textContent = account.email;
+
+            // Role dropdown
+            const roleCell = document.createElement("td");
+
+            const roleSelect = document.createElement("select");
+
+            roleSelect.innerHTML = `
+                <option value="user">User</option>
+                <option value="librarian">Librarian</option>
+            `;
+
+            roleSelect.value = account.role;
+
+            roleSelect.addEventListener("change", async () => {
+
+                roleSelect.disabled = true;
+
+                const success = await changeAccountRole(
+                    account.id,
+                    roleSelect.value
+                );
+
+                if (success) {
+                    account.role = roleSelect.value;
+                } else {
+                    roleSelect.value = account.role;
+                }
+
+                roleSelect.disabled = false;
+            });
+
+            roleCell.appendChild(roleSelect);
+
+            // Delete button
+            const actionCell = document.createElement("td");
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "deleteAccountBtn";
+
+            deleteButton.addEventListener("click", () => {
+                deleteAccount(account.id);
+            });
+
+            actionCell.appendChild(deleteButton);
+
+            // Add cells to row
+            row.appendChild(cardCell);
+            row.appendChild(nameCell);
+            row.appendChild(emailCell);
+            row.appendChild(roleCell);
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error loading accounts:", error);
+    }
+}
+
+async function changeAccountRole(accountID, newRole) {
+
+    try {
+
+        const response = await fetch("changeAccountRole.php", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                account_id: accountID,
+                role: newRole
+            })
+        });
+
+        if (response.status === 401 || response.status === 403) {
+
+            alert("Access denied.");
+            return false;
+        }
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            alert("Account role successfully updated.");
+            return true;
+
+        } else {
+
+            alert(result.message);
+            return false;
+        }
+
+    } catch (error) {
+
+        console.error("Error updating role:", error);
+        alert("Unable to update account role.");
+
+        return false;
+    }
+}
+
+// Deletes a user account from the database using the account Id, prompts the user before continuing to prevent accidental deletion.
+async function deleteAccount(accountID) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this account? " +
+        "All associated checkout records and late fees " +
+        "will also be removed."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("deleteAccount.php", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                account_id: accountID
+            })
+        });
+
+        if (response.status === 401 || response.status === 403) {
+
+            alert("You do not have permission to delete this account.");
+            return;
+        }
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        if (response.ok && result.success) {
+
+            loadAdminAccounts();
+        }
+
+    } catch (error) {
+
+        console.error("Error deleting account:", error);
+        alert("Unable to delete account.");
+    }
+}
+
+
 
 
 
@@ -1052,4 +1303,5 @@ document.addEventListener('DOMContentLoaded', () => {
     getOverdueBooks();
     getAdminCheckouts();
     setupRoleNavigation();
+    setupManageAccounts();
 });
