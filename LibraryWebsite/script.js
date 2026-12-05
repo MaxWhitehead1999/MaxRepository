@@ -238,12 +238,13 @@ async function setupRoleNavigation() {
 
         const account = await response.json();
 
-            document.querySelectorAll(".librarianOnly").forEach(button => {
+        document.querySelectorAll(".librarianOnly").forEach(button => {
             button.hidden = account.role !== "librarian";
         });
 
         const adminLink = document.getElementById("adminLink");
         const librarianLink = document.getElementById("librarianLink");
+        const manageAccountsLink = document.getElementById("manageAccountsLink");
 
         if (adminLink) {
             adminLink.hidden = account.role !== "admin";
@@ -251,6 +252,10 @@ async function setupRoleNavigation() {
 
         if (librarianLink) {
             librarianLink.hidden = account.role !== "librarian";
+        }
+
+        if (manageAccountsLink) {
+            manageAccountsLink.hidden = account.role !== "admin";
         }
 
     } catch (error) {
@@ -1039,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Only run on editBook.html, loads book info.
     if (document.getElementById("editBookForm")) {
-    loadEditBook();
+        loadEditBook();
     }
 
     //functions for checkouts, overdue books, and general liibrary checkouts for the admin page
