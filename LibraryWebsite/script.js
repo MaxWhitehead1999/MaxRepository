@@ -1000,50 +1000,15 @@ async function returnBook(checkoutID) {
         alert("Unable to remove book.");
     }
 }
-
 async function setupManageAccounts() {
 
-    const container = document.getElementById(
-        "manageAccountsContainer"
-    );
+    const table = document.getElementById("adminAccounts");
 
-    if (!container) {
+    if (!table) {
         return;
     }
 
-    try {
-
-        const response = await fetch("getAccount.php");
-
-        if (!response.ok) {
-
-            window.location.href = "login.html";
-            return;
-        }
-
-        const account = await response.json();
-
-        if (account.role !== "admin") {
-
-            alert("Access denied. Administrators only.");
-
-            window.location.href = "main.html";
-            return;
-        }
-
-        
-
-        // Retrieve all non-admin accounts
-        await loadAdminAccounts();
-
-        container.hidden = false;
-
-    } catch (error) {
-
-        console.error("Error verifying account role:", error);
-
-        window.location.href = "login.html";
-    }
+    await loadAdminAccounts();
 }
 
 
@@ -1259,7 +1224,6 @@ async function deleteAccount(accountID) {
 document.addEventListener('DOMContentLoaded', () => {
 
     setupRoleNavigation();
-    setupManageAccounts();
 
     // Only run search functions on search.html
     if (document.getElementById('sort')) {
