@@ -1031,10 +1031,12 @@ async function setupManageAccounts() {
             return;
         }
 
-        container.hidden = false;
+        
 
         // Retrieve all non-admin accounts
         await loadAdminAccounts();
+
+        container.hidden = false;
 
     } catch (error) {
 
