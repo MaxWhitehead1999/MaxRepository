@@ -1224,6 +1224,7 @@ async function deleteAccount(accountID) {
 document.addEventListener('DOMContentLoaded', () => {
 
     setupRoleNavigation();
+    setupCheckoutButton();
 
     // Only run search functions on search.html
     if (document.getElementById('sort')) {
