@@ -1258,6 +1258,9 @@ async function deleteAccount(accountID) {
 // adds event listeners for sort dropdown, search input, and filter dropdown for search page
 document.addEventListener('DOMContentLoaded', () => {
 
+    setupRoleNavigation();
+    setupManageAccounts();
+
     // Only run search functions on search.html
     if (document.getElementById('sort')) {
         fetchBooks();
@@ -1266,10 +1269,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('searchInput').addEventListener('input', fetchBooks);
         document.getElementById('filterSelect').addEventListener('change', fetchBooks);
     }
-
-    // Connect checkout button on bookresult.html
-    setupCheckoutButton();
-
 
     getUserCheckouts();
 
@@ -1304,6 +1303,5 @@ document.addEventListener('DOMContentLoaded', () => {
     getUserCheckouts();
     getOverdueBooks();
     getAdminCheckouts();
-    setupRoleNavigation();
-    setupManageAccounts();
+    
 });
