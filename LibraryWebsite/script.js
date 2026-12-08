@@ -1060,6 +1060,9 @@ async function loadAdminAccounts() {
 
             const roleSelect = document.createElement("select");
 
+            // Set ARIA label for accessibility
+            roleSelect.setAttribute("aria-label", "Account role");
+
             roleSelect.innerHTML = `
                 <option value="user">User</option>
                 <option value="librarian">Librarian</option>
