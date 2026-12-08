@@ -40,6 +40,7 @@ test Email: Max@well.com
 test Password: P@ss1564
 
 
+
 Librarian account:
 
 email: Bailey@icloud.com
@@ -52,6 +53,14 @@ User account:
 email: Koko@gmail.ca
 
 pass: Itpoo$89
+
+
+------------------------------------------------
+test Accounts:
+
+pass: Security$1998
+
+email: Security@Test.com
 
 
 ------------------------------------------------
