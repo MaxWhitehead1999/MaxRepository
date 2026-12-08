@@ -1,9 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
     <title>Administrator Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,22 +26,26 @@
 
         <h1>Manage Checked Out Books</h1>
 
-        <table class="adminTable">
-            <thead>
-                <tr>
-                    <th>Card Number</th>
-                    <th>Account Name</th>
-                    <th>Book Title</th>
-                    <th>Status</th>
-                    <th>Late Fee</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+        <div class="tableWrapper">
 
-            <tbody id="adminCheckouts">
-            </tbody>
+            <table class="adminTable">
+                <thead>
+                    <tr>
+                        <th>Card Number</th>
+                        <th>Account Name</th>
+                        <th>Book Title</th>
+                        <th>Status</th>
+                        <th>Late Fee</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-        </table>
+                <tbody id="adminCheckouts">
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 

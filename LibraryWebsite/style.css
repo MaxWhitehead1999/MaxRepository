@@ -146,6 +146,14 @@ h1 {
     
 }
 
+.profileAvatar {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /** Error Page Styles **/
 .errorContain{
     width: 60%;
@@ -175,8 +183,10 @@ h1 {
 .menuRibbon {
     display: flex;
     justify-content: space-evenly;
+    width: 100%;
     align-items: center;
-    height: 50px;
+    box-sizing: border-box;
+    height: auto;
     background-color: #333;
     top: 0;
 }
@@ -184,12 +194,17 @@ h1 {
 .menuRibbon ul {
     list-style-type: none;
     padding: 0;
+    margin: 0;
+    width: 100%;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
 }
 
 .menuRibbon li {
-    flex: 1;
+    flex: 0 1 auto;
+    max-width: 100%;
 }
 
 .menuRibbon li:has(a[hidden]) {
@@ -197,14 +212,15 @@ h1 {
 }
 
 .menuRibbon a {
-    flex: 1;
     text-align: center;
     display: block;
     color: white;
     font-size: 18px;
     text-decoration: none;
     padding: 15px 20px;
-    
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
 }
 
 .menuRibbon a[hidden] {
@@ -371,7 +387,10 @@ input{
 /** Admin Page Styles **/
 
 .adminContainer{
-    width: 80%;
+    width: 90%;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: auto;
     margin-left:auto;
     margin-right:auto;
     margin-top: 5%;
@@ -391,6 +410,8 @@ input{
 
 .adminTable th,
 .adminTable td {
+    overflow-wrap: anywhere;
+    white-space: normal;
     border: 1px solid black;
     padding: 15px;
     text-align: center;
@@ -404,6 +425,12 @@ input{
 .adminTable button {
     padding: 8px 15px;
     cursor: pointer;
+}
+
+.tableWrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .librarianOnly[hidden] {

@@ -3,6 +3,7 @@
 
 <head>
     <title>Account Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,34 +21,38 @@
         </ul>
     </nav>
 
-    <div class="adminContainer" id="manageAccountsContainer" >
+    <div class="adminContainer" id="manageAccountsContainer">
 
         <h1>Manage Accounts</h1>
 
-        <table class="adminTable">
-            <thead>
-                <tr>
-                    <th>Card Number</th>
-                    <th>Account Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+        <div class="tableWrapper">
 
-            <tbody id="adminAccounts">
-            </tbody>
+            <table class="adminTable">
+                <thead>
+                    <tr>
+                        <th>Card Number</th>
+                        <th>Account Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-        </table>
+                <tbody id="adminAccounts">
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 
 
-    
+
     <script src="script.js"></script>
 
     <script>
-    setupManageAccounts();
+        setupManageAccounts();
     </script>
 
 </body>

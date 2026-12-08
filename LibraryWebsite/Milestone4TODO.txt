@@ -13,15 +13,19 @@ NFR 1, NFR2, NFR3, NFR4, NFR4.2
 
 
 ZAP:
+
+✓ 
 ----------- Security Testing 1 -----------
 Verify Password Hashings
 expected output: password stored as hash values
 
+✓ 
 ----------- Security Testing 2 -----------
 Attempt to inject JavaScript into input fields
 example input: <script>alert(‘XSS’)</script>
 Script is sanitized and not executed and run
 
+✓ 
 ----------- Security Testing 3 -----------
 Attempt to inject SQL commands in login field
 example input: Email: ‘ OR ‘1’=’1, Password: 1134
