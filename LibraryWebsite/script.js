@@ -889,7 +889,7 @@ async function getOverdueBooks() {
             const fee = document.createElement("span");
 
             fee.textContent = " - $" + Number(book.late_fee).toFixed(2);
-            fee.style.color = "red";
+            fee.style.color = "#CC0000";
 
             paragraph.appendChild(link);
             paragraph.appendChild(fee);

@@ -299,7 +299,7 @@ h1 {
 }
 
 .closeAlert:hover {
-    color: red;
+    color: #CC0000;
 }
 
 /* Search Book Styles */
