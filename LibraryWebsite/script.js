@@ -1042,7 +1042,7 @@ async function loadAdminAccounts() {
 
             // Card number
             const cardCell = document.createElement("td");
-            cardCell.textContent = account.id;
+            cardCell.textContent = String(account.id).padStart(3, "0");
 
             // Account name
             const nameCell = document.createElement("td");
